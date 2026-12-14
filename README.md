@@ -35,11 +35,14 @@ La page est découpée en **sections** (`<section id="projets">`…). Les liens 
 
 ### Le Shifumi (`shifumi/script.js`)
 1. Chaque bouton a un attribut `data-coup` (Pierre, Feuille ou Ciseaux).
-2. Au clic, l'ordinateur choisit un coup au hasard avec `Math.random()`.
+2. Au clic, HAL choisit son coup avec `choisirCoupHAL()` selon le tour du cycle (`(nombre de coups % 5) + 1`).
 3. La fonction `jouer()` compare les deux coups et renvoie `gagne`, `perdu` ou `egalite`.
-4. La fonction `afficher()` écrit le résultat dans la page et met à jour le score.
+4. `afficherResultat()` et `afficherStats()` mettent la page à jour, et l'état est sauvegardé dans `sessionStorage`.
 
-Ma première version était en PHP. Je l'ai réécrite en JavaScript pour qu'elle tourne directement dans le navigateur, car GitHub Pages n'héberge que des sites statiques (HTML, CSS, JS) et ne peut pas exécuter de PHP.
+Le jeu d'origine est mon projet ESGI en PHP + MySQL (IA HAL, statistiques, base de données). GitHub Pages n'héberge que des sites statiques (HTML, CSS, JS) et ne peut pas exécuter de PHP : j'ai donc adapté le jeu en JavaScript pour qu'il soit jouable ici.
+- La logique est la même : règles, statistiques et IA **HAL** (cycle de 5 tours).
+- `$_SESSION` en PHP devient `sessionStorage` en JavaScript : la partie survit au rechargement de la page et s'efface quand on ferme l'onglet.
+- La version JavaScript n'enregistre rien en base : aucune donnée personnelle n'est collectée.
 
 ## Mise en ligne avec GitHub Pages
 Le dépôt s'appelle `DKBlash.github.io`. GitHub publie automatiquement la branche `main` à l'adresse https://dkblash.github.io. À chaque `git push`, le site est mis à jour en une minute environ.

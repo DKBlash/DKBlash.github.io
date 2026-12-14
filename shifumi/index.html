@@ -3,32 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Shifumi · Dylan Mensah</title>
+    <title>Shifumi contre HAL · Dylan Mensah</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <main>
         <h1>Shifumi</h1>
-        <p>Choisissez votre coup :</p>
+        <p class="sous-titre">Affrontez <strong>HAL</strong>, une IA qui se souvient de vos coups.</p>
 
-        <!-- data-coup permet au JavaScript de savoir quel bouton a été cliqué -->
-        <div class="choix">
-            <button type="button" data-coup="Pierre">✊ Pierre</button>
-            <button type="button" data-coup="Feuille">✋ Feuille</button>
-            <button type="button" data-coup="Ciseaux">✌️ Ciseaux</button>
+        <p id="message" class="message info" role="status" hidden></p>
+
+        <!-- Écran 1 : choix du coup (data-coup indique au JavaScript quel bouton a été cliqué) -->
+        <div id="ecran-choix">
+            <p>Tour <span id="numero-tour">1</span> · Choisissez votre coup :</p>
+            <div class="choix">
+                <button class="bouton-choix" type="button" data-coup="Pierre">
+                    <span class="emoji" aria-hidden="true">✊</span><span class="nom-coup">Pierre</span>
+                </button>
+                <button class="bouton-choix" type="button" data-coup="Feuille">
+                    <span class="emoji" aria-hidden="true">✋</span><span class="nom-coup">Feuille</span>
+                </button>
+                <button class="bouton-choix" type="button" data-coup="Ciseaux">
+                    <span class="emoji" aria-hidden="true">✌️</span><span class="nom-coup">Ciseaux</span>
+                </button>
+            </div>
         </div>
 
-        <!-- Zones vides que le JavaScript remplit après chaque partie -->
-        <p id="coups" class="coups"></p>
-        <p id="resultat" class="resultat" aria-live="polite"></p>
+        <!-- Écran 2 : résultat du tour (caché au départ) -->
+        <div id="ecran-resultat" hidden>
+            <div class="duel">
+                <div>
+                    <p class="joueur">Vous</p>
+                    <p id="emoji-joueur" class="emoji-grand" aria-hidden="true"></p>
+                    <p id="coup-joueur"></p>
+                </div>
+                <p class="contre">VS</p>
+                <div>
+                    <p class="joueur">HAL</p>
+                    <p id="emoji-hal" class="emoji-grand" aria-hidden="true"></p>
+                    <p id="coup-hal"></p>
+                </div>
+            </div>
+            <h2 id="resultat" class="resultat"></h2>
+            <button id="rejouer" class="bouton-rejouer" type="button">Rejouer</button>
+        </div>
 
-        <p class="score">
-            Vous <strong id="score-joueur">0</strong> - <strong id="score-ordi">0</strong> Ordinateur
-        </p>
-        <button type="button" id="rejouer" class="rejouer">Remettre le score à zéro</button>
-
-        <p><a href="../">← Retour au portfolio</a></p>
+        <!-- Statistiques (étape 2), affichées après le premier tour -->
+        <div id="zone-stats" hidden>
+            <div class="stats">
+                <h3>Statistiques</h3>
+                <p>Vos victoires : <strong id="victoires-joueur">0</strong></p>
+                <p>Victoires de HAL : <strong id="victoires-hal">0</strong></p>
+                <p>Égalités : <strong id="egalites">0</strong></p>
+                <p>Première partie commencée à : <strong id="debut"></strong></p>
+            </div>
+            <button id="terminer" class="bouton-terminer" type="button">Terminer la partie</button>
+        </div>
     </main>
+
+    <img src="gon.webp" alt="Gon, le personnage qui vous défie" class="image-gon" width="640" height="640">
+
+    <footer>
+        Version JavaScript de mon projet PHP · Aucune donnée n'est collectée · <a href="../">Retour au portfolio</a>
+    </footer>
 
     <script src="script.js"></script>
 </body>

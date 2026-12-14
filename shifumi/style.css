@@ -10,21 +10,21 @@ body {
     place-items: center;
     font-family: Arial, sans-serif;
     color: #1f2937;
-    background: #f3f4f6;
+    background: url("paysage.webp") center/cover no-repeat;
 }
 
 main {
-    width: min(100%, 32rem);
+    width: min(100%, 27rem);
     padding: 2rem;
     text-align: center;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.8);
     border-radius: 1rem;
     box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 10%);
 }
 
 h1 {
     margin-top: 0;
-    color: #1d4ed8;
+    color: #22b60f;
 }
 
 .choix {
@@ -33,32 +33,186 @@ h1 {
     gap: 0.75rem;
 }
 
-.choix button {
+.bouton-choix {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 2.75rem;
-    padding: 0.7rem 1rem;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 6rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border: 0;
+    border-radius: 0.75rem;
+    font: inherit;
+    font-size: 2rem;
+    line-height: 1;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(140deg, #22b60f, #22b60f);
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgb(21 128 61 / 25%);
+    transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.bouton-choix:hover {
+    background: linear-gradient(135deg, #15803d, #22b60f);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgb(21 128 61 / 30%);
+}
+
+.bouton-choix:active {
+    transform: translateY(0);
+}
+
+.bouton-choix:focus-visible {
+    outline: 3px solid #111827;
+    outline-offset: 3px;
+}
+
+.image-gon {
+    width: 100%;
+    max-width: 20rem;
+    height: auto;
+    margin-top: 1.5rem;
+}
+
+.stats {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #9ca3af;
+}
+
+.stats p {
+    margin: 0.3rem 0;
+}
+
+.bouton-terminer {
+    margin-top: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    font: inherit;
+    color: #fff;
+    background: #dc2626;
+    cursor: pointer;
+}
+
+.message {
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    font-weight: bold;
+}
+
+.message.succes {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.message.info {
+    color: #374151;
+    background: #f3f4f6;
+}
+
+.message.erreur {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* ===== Ajouts : finalisation ===== */
+.sous-titre {
+    margin-top: -0.5rem;
+    color: #374151;
+}
+
+.nom-coup {
+    font-size: 0.9rem;
+}
+
+.duel {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.duel p {
+    margin: 0.2rem 0;
+}
+
+.joueur {
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.emoji-grand {
+    font-size: 3.5rem;
+}
+
+.contre {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #9ca3af;
+}
+
+.resultat.gagne {
+    color: #15803d;
+}
+
+.resultat.perdu {
+    color: #b91c1c;
+}
+
+.resultat.egalite {
+    color: #4b5563;
+}
+
+.bouton-rejouer {
+    padding: 0.7rem 1.5rem;
     border: 0;
     border-radius: 0.5rem;
     font: inherit;
     font-weight: bold;
     color: #fff;
-    background: #2563eb;
-    text-decoration: none;
+    background: #22b60f;
     cursor: pointer;
 }
 
-.choix button:hover {
-    background: #1d4ed8;
+.bouton-rejouer:hover {
+    background: #15803d;
 }
 
-.choix button.selectionne {
-    background: #1e3a8a;
-    box-shadow: 0 0 0 3px #bfdbfe;
+.stats h3 {
+    margin: 0 0 0.5rem;
 }
 
-.choix button:focus-visible {
+.terminer {
+    margin-top: 1rem;
+}
+
+.consentement {
+    display: block;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+footer {
+    margin-top: 1rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 0.5rem;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+}
+
+/* Page de confidentialité : texte aligné à gauche */
+main.texte {
+    width: min(100%, 40rem);
+    text-align: left;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
     outline: 3px solid #111827;
     outline-offset: 3px;
 }
@@ -71,42 +225,14 @@ h1 {
     .choix {
         flex-direction: column;
     }
+
+    .bouton-choix {
+        width: 100%;
+    }
 }
 
-/* ===== Ajouts pour la version JavaScript ===== */
-.coups {
-    min-height: 1.5rem;
-    color: #6b7280;
-}
-
-.resultat {
-    min-height: 2rem;
-    font-size: 1.4rem;
-    font-weight: bold;
-}
-
-.resultat.gagne {
-    color: #15803d;
-}
-
-.resultat.perdu {
-    color: #b91c1c;
-}
-
-.resultat.egalite {
-    color: #6b7280;
-}
-
-.score {
-    font-size: 1.1rem;
-}
-
-.rejouer {
-    padding: 0.5rem 0.9rem;
-    border: 1px solid #2563eb;
-    border-radius: 0.5rem;
-    background: transparent;
-    color: #2563eb;
-    font: inherit;
-    cursor: pointer;
+@media (prefers-reduced-motion: reduce) {
+    .bouton-choix {
+        transition: none;
+    }
 }
