@@ -1,0 +1,290 @@
+/* ===== VARIABLES : les couleurs du site, réutilisées partout ===== */
+:root {
+    --marine: #0f2747;      /* même bleu marine que le CV */
+    --bleu: #2563eb;
+    --bleu-clair: #dbeafe;
+    --texte: #1f2937;
+    --gris: #6b7280;
+    --fond: #f3f4f6;
+    --blanc: #ffffff;
+}
+
+/* ===== BASE ===== */
+* {
+    box-sizing: border-box; /* la taille d'un bloc inclut ses marges intérieures */
+}
+
+html {
+    scroll-behavior: smooth; /* défilement doux quand on clique sur le menu */
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--texte);
+    background: var(--fond);
+}
+
+main {
+    width: min(100% - 2rem, 60rem); /* largeur max 60rem, avec 1rem de marge de chaque côté */
+    margin: 0 auto;
+}
+
+section {
+    padding: 4rem 0 1rem;
+    scroll-margin-top: 4rem; /* pour que le titre ne passe pas sous l'en-tête fixe */
+}
+
+h2 {
+    color: var(--marine);
+    border-left: 5px solid var(--bleu);
+    padding-left: 0.75rem;
+}
+
+a {
+    color: var(--bleu);
+}
+
+/* ===== EN-TÊTE ===== */
+.entete {
+    position: sticky; /* reste en haut de l'écran quand on descend */
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 1.5rem;
+    background: var(--marine);
+}
+
+.logo {
+    color: var(--blanc);
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #60a5fa;
+}
+
+.menu {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.menu a {
+    color: var(--blanc);
+    text-decoration: none;
+}
+
+.menu a:hover {
+    color: #93c5fd;
+}
+
+.bouton-menu {
+    display: none; /* caché sur grand écran */
+}
+
+/* ===== ACCUEIL ===== */
+.accueil {
+    padding-top: 5rem;
+}
+
+.petit-titre {
+    margin: 0;
+    color: var(--bleu);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+h1 {
+    margin: 0.2rem 0;
+    font-size: clamp(2.5rem, 8vw, 4rem); /* taille qui s'adapte à l'écran */
+    color: var(--marine);
+}
+
+.intro {
+    max-width: 40rem;
+    font-size: 1.15rem;
+}
+
+.infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.infos li {
+    padding: 0.3rem 0.8rem;
+    border-radius: 2rem;
+    background: var(--bleu-clair);
+    color: var(--marine);
+    font-size: 0.9rem;
+}
+
+/* ===== BOUTONS ===== */
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.bouton {
+    display: inline-block;
+    padding: 0.7rem 1.3rem;
+    border: 2px solid var(--bleu);
+    border-radius: 0.5rem;
+    background: var(--bleu);
+    color: var(--blanc);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.bouton:hover {
+    background: var(--marine);
+    border-color: var(--marine);
+}
+
+.bouton-secondaire {
+    background: transparent;
+    color: var(--bleu);
+}
+
+.bouton-secondaire:hover {
+    color: var(--blanc);
+}
+
+/* ===== GRILLE DE CARTES (compétences et projets) ===== */
+.grille {
+    display: grid;
+    /* autant de colonnes que possible, chacune d'au moins 16rem */
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+}
+
+.carte {
+    position: relative;
+    padding: 1.3rem;
+    border-radius: 0.8rem;
+    background: var(--blanc);
+    box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 8%);
+}
+
+.carte h3 {
+    margin-top: 0;
+    color: var(--marine);
+}
+
+.projet {
+    transition: transform 0.2s; /* petite animation au survol */
+}
+
+.projet:hover {
+    transform: translateY(-4px);
+}
+
+.en-cours {
+    opacity: 0.75;
+}
+
+.en-cours h3 {
+    padding-right: 5rem; /* laisse la place au badge "En cours" */
+}
+
+.etiquettes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.etiquettes li {
+    padding: 0.2rem 0.6rem;
+    border-radius: 0.3rem;
+    background: var(--bleu-clair);
+    color: var(--marine);
+    font-size: 0.85rem;
+}
+
+.lien {
+    font-weight: bold;
+}
+
+.badge {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    padding: 0.1rem 0.6rem;
+    border-radius: 1rem;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.8rem;
+}
+
+/* ===== FORMATION ===== */
+.frise {
+    border-left: 3px solid var(--bleu-clair);
+    padding-left: 1.5rem;
+}
+
+.etape h3 {
+    margin: 0;
+    color: var(--marine);
+}
+
+.date {
+    margin: 1rem 0 0;
+    color: var(--gris);
+    font-size: 0.9rem;
+}
+
+/* ===== PIED DE PAGE ===== */
+.pied {
+    margin-top: 4rem;
+    padding: 1.5rem;
+    text-align: center;
+    background: var(--marine);
+    color: var(--blanc);
+}
+
+/* ===== MOBILE : s'applique seulement si l'écran fait moins de 40rem (640 px) ===== */
+@media (max-width: 40rem) {
+    .bouton-menu {
+        display: block;
+        padding: 0.4rem 0.8rem;
+        border: 1px solid var(--blanc);
+        border-radius: 0.4rem;
+        background: transparent;
+        color: var(--blanc);
+        font: inherit;
+        cursor: pointer;
+    }
+
+    /* le menu est caché, et s'affiche quand JavaScript ajoute la classe "ouvert" */
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        background: var(--marine);
+    }
+
+    .menu.ouvert {
+        display: flex;
+    }
+
+    .menu a {
+        padding: 0.8rem 1.5rem;
+        border-top: 1px solid rgb(255 255 255 / 15%);
+    }
+}

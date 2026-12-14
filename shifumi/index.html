@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shifumi · Dylan Mensah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main>
+        <h1>Shifumi</h1>
+        <p>Choisissez votre coup :</p>
+
+        <!-- data-coup permet au JavaScript de savoir quel bouton a été cliqué -->
+        <div class="choix">
+            <button type="button" data-coup="Pierre">✊ Pierre</button>
+            <button type="button" data-coup="Feuille">✋ Feuille</button>
+            <button type="button" data-coup="Ciseaux">✌️ Ciseaux</button>
+        </div>
+
+        <!-- Zones vides que le JavaScript remplit après chaque partie -->
+        <p id="coups" class="coups"></p>
+        <p id="resultat" class="resultat" aria-live="polite"></p>
+
+        <p class="score">
+            Vous <strong id="score-joueur">0</strong> - <strong id="score-ordi">0</strong> Ordinateur
+        </p>
+        <button type="button" id="rejouer" class="rejouer">Remettre le score à zéro</button>
+
+        <p><a href="../">← Retour au portfolio</a></p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

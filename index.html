@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- Réglages de base : encodage, affichage sur mobile, titre de l'onglet -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dylan Mensah · Portfolio</title>
+    <meta name="description" content="Portfolio de Dylan Mensah, étudiant en Bachelor Informatique à l'ESGI Rennes, en recherche d'alternance.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- EN-TÊTE : nom + menu de navigation -->
+    <header class="entete">
+        <a href="#accueil" class="logo">Dylan<span>.</span></a>
+
+        <!-- Bouton visible seulement sur mobile, il ouvre/ferme le menu (voir js/main.js) -->
+        <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+
+        <nav id="menu" class="menu">
+            <a href="#a-propos">À propos</a>
+            <a href="#competences">Compétences</a>
+            <a href="#projets">Projets</a>
+            <a href="#formation">Formation</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ACCUEIL -->
+        <section id="accueil" class="accueil">
+            <p class="petit-titre">Recherche d'alternance · Bachelor Informatique</p>
+            <h1>Dylan Mensah</h1>
+            <p class="intro">
+                Étudiant à l'ESGI Rennes, je cherche une alternance en développement,
+                systèmes et réseaux ou support informatique.
+            </p>
+            <ul class="infos">
+                <li>Rythme : 2 j école / 3 j entreprise</li>
+                <li>Disponible dès maintenant</li>
+                <li>Rennes · Permis B</li>
+            </ul>
+            <div class="boutons">
+                <a href="#projets" class="bouton">Voir mes projets</a>
+                <a href="#contact" class="bouton bouton-secondaire">Me contacter</a>
+            </div>
+        </section>
+
+        <!-- À PROPOS -->
+        <section id="a-propos">
+            <h2>À propos</h2>
+            <p>
+                Passionné d'informatique depuis le lycée (spécialité NSI), je suis
+                curieux et autodidacte. Mes jobs d'été en production et en logistique
+                m'ont appris la rigueur, le respect des procédures et le travail en équipe.
+                Ce site présente les projets que je réalise pour mettre en pratique
+                ce que j'apprends.
+            </p>
+        </section>
+
+        <!-- COMPÉTENCES : mêmes catégories que sur le CV -->
+        <section id="competences">
+            <h2>Compétences</h2>
+            <div class="grille">
+                <article class="carte">
+                    <h3>Langages</h3>
+                    <ul class="etiquettes">
+                        <li>Python</li><li>C++</li><li>HTML/CSS</li><li>JavaScript</li><li>SQL</li>
+                    </ul>
+                </article>
+                <article class="carte">
+                    <h3>Outils</h3>
+                    <ul class="etiquettes">
+                        <li>Git</li><li>GitHub</li><li>PowerShell</li><li>Linux</li>
+                        <li>IA</li><li>Office 365</li><li>VS Code</li>
+                    </ul>
+                </article>
+                <article class="carte">
+                    <h3>Systèmes &amp; réseaux</h3>
+                    <ul class="etiquettes">
+                        <li>Packet Tracer</li><li>TCP/IP</li><li>Montage et dépannage PC</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- PROJETS : une carte par projet, avec les technologies utilisées -->
+        <section id="projets">
+            <h2>Projets</h2>
+            <div class="grille">
+
+                <article class="carte projet">
+                    <h3>Portfolio</h3>
+                    <p>Ce site : une page unique, responsive, hébergée gratuitement sur GitHub Pages.</p>
+                    <ul class="etiquettes">
+                        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Git</li><li>GitHub Pages</li>
+                    </ul>
+                    <a href="https://github.com/DKBlash/DKBlash.github.io" class="lien">Voir le code</a>
+                </article>
+
+                <article class="carte projet">
+                    <h3>Jeu Shifumi</h3>
+                    <p>Pierre-feuille-ciseaux contre l'ordinateur, avec le score de la partie.</p>
+                    <ul class="etiquettes">
+                        <li>HTML</li><li>CSS</li><li>JavaScript</li>
+                    </ul>
+                    <a href="shifumi/" class="lien">Jouer</a>
+                </article>
+
+                <!-- Projets en préparation : on remplacera chaque carte quand le projet sera fini -->
+                <article class="carte projet en-cours">
+                    <h3>Gestionnaire de tâches</h3>
+                    <p>Application pour ajouter, terminer et filtrer des tâches, stockées dans une base de données.</p>
+                    <ul class="etiquettes">
+                        <li>Python</li><li>SQL</li><li>SQLite</li>
+                    </ul>
+                    <span class="badge">En cours</span>
+                </article>
+
+                <article class="carte projet en-cours">
+                    <h3>Réseau d'entreprise</h3>
+                    <p>Maquette d'un réseau avec VLAN, routage et DHCP, avec son plan d'adressage.</p>
+                    <ul class="etiquettes">
+                        <li>Packet Tracer</li><li>TCP/IP</li>
+                    </ul>
+                    <span class="badge">En cours</span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- FORMATION -->
+        <section id="formation">
+            <h2>Formation</h2>
+            <div class="frise">
+                <div class="etape">
+                    <p class="date">2026 - 2029</p>
+                    <h3>Bachelor Informatique · ESGI Rennes</h3>
+                    <p>Développement web, bases de données, systèmes et réseaux.</p>
+                </div>
+                <div class="etape">
+                    <p class="date">2021 - 2024</p>
+                    <h3>Baccalauréat Général · Lycée Robert Garnier, La Ferté-Bernard</h3>
+                    <p>Spécialités Mathématiques et NSI, mention Assez Bien.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Une offre d'alternance ou une question ? Écrivez-moi.</p>
+            <div class="boutons">
+                <a href="mailto:dylan.mensah.04@gmail.com" class="bouton">M'envoyer un e-mail</a>
+                <a href="https://linkedin.com/in/dylan-mensah" class="bouton bouton-secondaire">LinkedIn</a>
+                <a href="https://github.com/DKBlash" class="bouton bouton-secondaire">GitHub</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pied">
+        <!-- L'année est ajoutée automatiquement par js/main.js -->
+        <p>© <span id="annee"></span> Dylan Mensah</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
